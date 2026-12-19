@@ -1,0 +1,219 @@
+<section class="chapter" id="ch7">
+  <header class="chapter-head">
+    <div class="chapter-num" aria-hidden="true">07</div>
+    <div>
+      <p class="chapter-kicker">Chapter 07 · 音乐集合理论与音乐变换理论</p>
+      <h2 class="chapter-title">音类集合与新黎曼理论</h2>
+      <p class="chapter-lead">当调性功能失效，和弦还能怎样被比较？一种办法是不再问“它属于哪个调”，而是问“它由哪些音类构成、这些音类之间的距离如何”。于是和弦变成集合，集合形成轨道，和弦连接变成“每次只移动一个音”的变换。</p>
+<p class="chapter-source">对应课件：音乐集合理论与音乐变换理论 · 音类集合、距离向量、集合类、标准序/原型、五度圈、新黎曼变换、音网、新黎曼群、补变换</p>
+    </div>
+  </header>
+
+  <div class="chapter-body">
+    <div class="tldr">
+      <div class="tldr-label">本章主线<span>集合分类 + 平滑变换</span></div>
+      <ul>
+        <li>音类集合（pc 集）不关心八度与排列顺序，只关心由哪些音类构成；距离向量记录集合中所有音类对的距离分布，是它在移调/倒影下的不变量。</li>
+        <li>在群 D = ⟨T,I⟩ 的作用下，pc 集按轨道分成集合类；用标准序与原型可给每个类一个代表，福特名称（如 3-11）是常用编号。</li>
+        <li>新黎曼变换 P、R、L 每次只改变三和弦中的一个音，保持另外两个音；它们生成的群 N 同构于 D₂₄。把这些三和弦按 P、R、L 连接，就得到音网。</li>
+      </ul>
+    </div>
+
+    <h3>7.1 音类集合：从和弦到集合</h3>
+    <p class="lead-in">瓦格纳的特里斯坦和弦（F–B–D♯–G♯）以功能模糊著称；勋伯格的十二音技术则彻底打破了调性中心。传统和声理论用“这是某调的什么和弦”来解释音乐；当这个框架失效时，需要一种新的、不依赖调中心的比较语言。</p>
+    <p>一个音类集合（pitch-class set，简称 pc 集）就是若干个音类的集合。由 n 个音类组成的集合叫 n-元 pc 集。因为音类空间 PC 只有 12 个元素，任意 pc 集都是 PC 的子集，所以全部可能的 pc 集一共有</p>
+    <div class="formula">
+      C<sup>0</sup><sub>12</sub> + C<sup>1</sup><sub>12</sub> + … + C<sup>12</sup><sub>12</sub> = 2<sup>12</sup> = 4096。
+      <span class="case">集合中的元素是音类，不是具体音级；它也不要求三度叠置。C 大三和弦是 {0,4,7}，而 {0,2,4,5} 是非传统的四音集合，同样可以分析。</span>
+    </div>
+
+    <p>把 pc 集放在音类圆周上，得到一个内接 n 边形。两个音类之间的距离定义为圆周上较短的那段弧所含的最少音类数，因此距离总在 1 到 6 之间。集合中所有 C(n,2) 对音类的距离分布，写成一个六元组</p>
+    <div class="formula">
+      δ = (<var>d</var>₁, <var>d</var>₂, …, <var>d</var>₆)，<var>d</var><sub>i</sub> = 距离为 <var>i</var> 的音类对数。
+      <span class="case">这就是距离向量（音程向量）。课件中 C 大三和弦 {0,4,7} 的 δ = (0,0,1,1,1,0)，E 减七和弦 {4,7,10,1} 的 δ = (0,0,4,0,0,2)。</span>
+    </div>
+    <p>距离向量满足移调与倒影不变，因此在同一个集合类中保持不变；但反过来不成立：两个集合可能有相同的距离向量却分属不同的集合类（例如两个全音程四音集 4-Z15 与 4-Z29，二者的 δ 都是 (1,1,1,1,1,1)）。这种“同音程向量、不同集合类”的关系称为 Z-关系。</p>
+
+    <h3>7.2 集合类：标准序、原型与福特名称</h3>
+    <p>pc 集是无序集合，{C,E,G}、{E,G,C}、{C,G,E} 是同一个集合。为了比较集合，需要给它一个“最紧凑”的标准写法。按紧凑原则（使首尾跨度尽量小；并列时按具体音程次序取舍）排列，得到<strong>标准序</strong>（normal order）；把标准序移调到从 0 开始，再与它的倒影形式比较，取“更小”的一个，得到<strong>原型</strong>（prime form）。</p>
+    <p>例如 {A,C,E} 可写成 A–C–E，标准序为 A–C–E（在圆周上跨度为 7）；移调到 0 后为 {0,3,7}。把整个集合作倒影，会得到另一种三段结构；比较两边的原型后，仍取 {0,3,7}，于是 A 小三和弦与 C 大三和弦同属集合类 <strong>3-11</strong>。福特（Allen Forte）给每个集合类一个编号，形式为“基数-序号”，例如 3-11 表示三音集合类中的第 11 个。</p>
+
+    <p>在群 D = ⟨T, I⟩ 作用下，pc 集按轨道分成<strong>集合类</strong>。一个 3-元 pc 集（三音集合）共</p>
+    <div class="formula">
+      C<sup>3</sup><sub>12</sub> = 220，在 D 作用下形成 12 个集合类。
+      <span class="case">24 个大、小三和弦属于同一条轨道，即 3-11；增三和弦构成 3-12，只有 4 个不同集合；减七和弦构成 4-28，只有 3 个不同集合；属七与半减七同属 4-27，共 24 个。</span>
+    </div>
+
+    <div class="callout callout--math" data-label="轨道与稳定化子">
+      <p>群 G 作用在集合 Ω 上，α 的轨道是 Orb(α) = {g(α) | g ∈ G}，稳定化子是 G<sub>α</sub> = {g | g(α)=α}。轨道长度满足<br>
+      |Orb(α)| = |G| / |G<sub>α</sub>|。<br>
+      这个公式解释了为什么有的和弦“变来变去”还是同一个集合类：它们的稳定化子较大，轨道就较短。例如增三和弦在 D 中有 6 个稳定变换，于是轨道长度 24/6 = 4。</p>
+    </div>
+
+    <div class="lab" id="lab-set">
+      <div class="lab-head">
+        <span class="lab-badge">互动实验 07</span>
+        <div>
+          <h4>音类集合分析器</h4>
+          <p class="lab-hint">点击音类圆周上的 12 个点选择 pc 集，或从预设和弦/音阶开始。工具会给出标准序、原型、福特名称与距离向量。</p>
+        </div>
+      </div>
+      <div class="lab-body">
+        <div class="pc-layout">
+          <div class="pc-stage">
+            <svg id="setClock" class="pc-clock" viewBox="0 0 440 440" role="img" aria-label="音类圆周"></svg>
+          </div>
+          <div class="set-controls">
+            <div class="set-presets" id="setPresets"></div>
+            <div id="setOutput" class="set-result"></div>
+          </div>
+        </div>
+        <p class="lab-note">标准序/原型按常用“紧凑”算法计算；在少数并列情形下，不同教材的写法可能有细微差异。首音平移不影响集合类，距离向量和福特名称只取决于集合类。</p>
+      </div>
+    </div>
+
+    <h3>7.3 音阶、五度圈与共同和弦</h3>
+    <p>音阶也是一种 pc 集：5-元 pc 集 {0,2,4,7,9} 是五声音阶，6-元集 {0,2,4,6,8,10} 是全音音阶，12-元集是半音阶。音类圆周上的自然大调、五声音阶与五度圈之间，存在漂亮的几何对应。</p>
+    <p>在五度圆周上，按五度相生把 12 个音类重新排列（相当于把原音类圆周上的每个音类乘以 7 模 12）。一个半圆弧上的 7 个节点构成一个自然大调音阶；余下的 5 个节点恰好构成一个五声性的 pc 集。C 大调与 G 大调共享 6 个音类，是近关系调；A 大调与 B♭ 大调只共享 D、A 两个音类，是远关系调。课件用这一模型解释了“共同和弦”与转调：相邻调之间更容易找到枢轴和弦。</p>
+    <p>补集的距离向量还有一个漂亮的关系。设 X 是 pc 集，补集为 X′，二者的距离向量分别为 δ = (d₁,…,d₆) 与 δ′ = (d′₁,…,d′₆)，则</p>
+    <div class="formula">
+      <var>d</var><sub>i</sub> = |<var>X</var>| − |<var>X</var>′| + <var>d</var>′<sub>i</sub>（1 ≤ i ≤ 5），&nbsp;&nbsp; <var>d</var><sub>6</sub> = ½(|<var>X</var>| − |<var>X</var>′|) + <var>d</var>′<sub>6</sub>。
+      <span class="case">例如 C 大调音阶 δ = (2,5,4,3,6,1)，其补集 δ′ = (0,3,2,1,4,0)；|X| = 7、|X′| = 5，代入即可验证。补集的音程含量几乎完全由原集合决定。</span>
+    </div>
+    <p>例如，G 大三和弦 {G,B,D} 同时属于 C 大调与 G 大调，因此可以作为 C 大调转 G 大调的枢轴和弦：在 C 大调中它是 V，在 G 大调中它是 I。用五度圈观察，相邻主音的两个大调共享 6 个音阶音，因而共享大量三和弦；这正是转调时枢轴和弦的来源。课件还计算了 c 小三和弦 {C,E♭,G}：它出现在 E♭、B♭、A♭ 三个大调音阶中，并用克莱门蒂《G 大调小奏鸣曲》Op.36 No.2 展示枢轴和弦的实际用法。</p>
+
+    <h4>字面上的子集合与抽象的子集合</h4>
+    <p>如果 pc 集 A 的全部音类都包含在 pc 集 B 中，就称 A 是 B 的<strong>字面上的</strong>（literal）子集合；如果 A 在 D 中某个变换下的像是 B 的子集合，就称 A 是 B 的<strong>抽象的</strong>（abstract）子集合。作曲家常在大型音组中埋入某个三音集合的变形，使表面的音响与深层结构发生联系。</p>
+
+    <div class="callout callout--history" data-label="案例分析：桑桐《在那遥远的地方》">
+      <p>桑桐（1923–2011）的钢琴独奏曲《在那遥远的地方》（1947）尝试“以民歌与无调性和声相结合”。作品开头 mm.1–5 的和弦 W 中包含 A₁ = {E, B♭, B} = {4,10,11}，其距离向量为 (1,0,0,0,1,1)，集合类为 3-5（原型 {0,1,6}）。W 还包含 A₂ = {E♭, E, B♭} = T₂I(A₁)。有些和弦（如 X）的距离向量中没有距离 6 的音类对，于是任何来自 3-5 的音集都不可能字面地成为 X 的子集；另一些和声（如 Y、Z）则通过 T、I 的变形在内部包含 A 的抽象子集。课件借此说明：一个六音集合有 2⁶ = 64 个子集，但真正被作曲家有意突出的往往只有少数几个。</p>
+    </div>
+
+    <h3>7.4 新黎曼变换：只移动一个音</h3>
+    <p>新黎曼理论把胡戈·黎曼（Hugo Riemann，1849–1919；注意不是数学家波恩哈德·黎曼）关于大、小三和弦之间关系的三个变换，重新放入变换理论的框架。20 世纪下半叶，David Lewin 等理论家进一步把黎曼的这三个变换纳入音乐变换理论；这一研究领域通常被称为新黎曼理论（Neo-Riemannian Theory）。它不强调“和弦属于哪个功能”，而强调和弦之间<strong>平滑的声部进行</strong>：每次只改变一个音，保持另外两个音。</p>
+
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr><th>变换</th><th>名称</th><th>作用</th><th>例子</th><th>保持的音程</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="center">P</td><td>平行变换</td><td>同根音的大、小三和弦互换；三音移动半音</td><td>C ↔ c；E ↔ e</td><td>纯五度（根音—五音）</td></tr>
+          <tr><td class="center">R</td><td>关系变换</td><td>关系大、小三和弦互换；大→小时五音上移全音，小→大时根音下移全音</td><td>C ↔ a；F ↔ d；c ↔ E♭</td><td>大三度</td></tr>
+          <tr><td class="center">L</td><td>导音交换</td><td>保持小三度；根音或冠音移动半音</td><td>C ↔ e；G ↔ b；c ↔ A♭</td><td>小三度</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>P、R、L 都是对合（做两次回到原和弦）。由它们生成的群 N = ⟨P,R,L⟩ 同构于 D₂₄；事实上只用 R 与 L 就可以生成整个 N，并有 P = R(LR)³。一个 P、R、L 循环的例子是：</p>
+    <div class="formula">
+      C —P→ c —R→ E♭ —L→ g —P→ G —R→ e —L→ C。
+      <span class="case">六个三和弦构成一个循环，六边形共享的唯一个音类是 G——这就是“带标号的音网”中的六边形。</span>
+    </div>
+    <p>群 N 中的一个“字”（变换的复合）对应音网上的一条路径。例如从 d 小三和弦出发，依次用 P、R、L，得到 d —P→ D —R→ b —L→ G；变换的字写作 L·R·P，路径则由这三步组成。</p>
+
+    <div class="lab" id="lab-plr">
+      <div class="lab-head">
+        <span class="lab-badge">互动实验 08</span>
+        <div>
+          <h4>新黎曼变换实验室</h4>
+          <p class="lab-hint">从 C 大三和弦出发，按 P、R、L 走一走；观察共同音、移动音，以及和弦名称如何变化。</p>
+        </div>
+      </div>
+      <div class="lab-body">
+        <div class="plr-layout">
+          <div class="pc-stage">
+            <svg id="plrClock" class="pc-clock" viewBox="0 0 440 440" role="img" aria-label="新黎曼变换中的三和弦"></svg>
+          </div>
+          <div class="plr-controls">
+            <div class="plr-buttons">
+              <button class="plr-btn" data-plr="P" type="button"><span class="plr-letter">P</span><span class="plr-desc">平行 · 同根音</span></button>
+              <button class="plr-btn" data-plr="R" type="button"><span class="plr-letter">R</span><span class="plr-desc">关系 · 大三度</span></button>
+              <button class="plr-btn" data-plr="L" type="button"><span class="plr-letter">L</span><span class="plr-desc">导音交换 · 小三度</span></button>
+            </div>
+            <div class="plr-now">
+              <span class="chord-name" id="plrChordName">C</span>
+              <span class="chord-detail" id="plrChordDetail">大三和弦 · {0, 4, 7} · C E G</span>
+            </div>
+            <p class="lab-note" id="plrCommon" style="margin: 0;">点击 P、R 或 L，观察哪两个音保持不变、哪一个音移动。</p>
+            <div class="plr-history" id="plrHistory"></div>
+            <div class="lab-controls">
+              <button class="lab-btn is-primary" id="plrPlay" type="button">▶ 试听和弦</button>
+              <button class="lab-btn" id="plrReset" type="button">重置为 C</button>
+            </div>
+            <p class="plr-legend">为与课件记号一致，这里用大写字母表示大三和弦（C），小写字母表示小三和弦（c）。P、R、L 各做两次回到原和弦；只动一个音的变换让和声进行具有“平滑”的听觉效果。不断重复 L、P 会得到六音系，重复 R、P 会得到八音系。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h4>音网：把六边形铺满平面</h4>
+    <p>以任意一个音类为根音，可以构造 12 个大三和弦；从每个大三和弦出发做 P、R、L 循环，会得到 12 个六边形。把这些六边形沿公共边粘合起来，就得到欧拉在 1739 年《音乐新理论探索》中已经讨论过的<strong>音网</strong>（Tonnetz）。在音网中，每个三角形是一个三和弦，每条边对应一个音的移动；如果两个三角形共享一条边，它们的两个三和弦就只相差一个音。</p>
+
+    <figure class="figure">
+      <svg viewBox="0 0 470 350" role="img" aria-label="音网局部：横向纯五度、纵向大三度、斜向小三度">
+        <text class="svg-title" x="24" y="26">音网的局部</text>
+        <text class="svg-note" x="24" y="44">横：纯五度 · 竖：大三度 · 斜：小三度</text>
+        <g class="diagram-grid" stroke-width="1.1">
+          <line x1="78" y1="270" x2="378" y2="270"></line>
+          <line x1="78" y1="180" x2="378" y2="180"></line>
+          <line x1="78" y1="90" x2="378" y2="90"></line>
+          <line x1="78" y1="270" x2="78" y2="90"></line>
+          <line x1="178" y1="270" x2="178" y2="90"></line>
+          <line x1="278" y1="270" x2="278" y2="90"></line>
+          <line x1="378" y1="270" x2="378" y2="90"></line>
+          <line x1="178" y1="270" x2="78" y2="180"></line>
+          <line x1="278" y1="270" x2="178" y2="180"></line>
+          <line x1="378" y1="270" x2="278" y2="180"></line>
+          <line x1="178" y1="180" x2="78" y2="90"></line>
+          <line x1="278" y1="180" x2="178" y2="90"></line>
+          <line x1="378" y1="180" x2="278" y2="90"></line>
+        </g>
+        <polygon points="78,270 178,270 78,180" fill="rgba(201,87,57,.24)" stroke="none"></polygon>
+        <polygon points="178,270 78,180 178,180" fill="rgba(20,84,85,.2)" stroke="none"></polygon>
+        <g>
+          <g><circle cx="78" cy="270" r="18" fill="#1d2528"></circle><text x="78" y="275" fill="#fffdf7" text-anchor="middle" font-family="Georgia, serif" font-size="13">C</text></g>
+          <g><circle cx="178" cy="270" r="18" fill="#1d2528"></circle><text x="178" y="275" fill="#fffdf7" text-anchor="middle" font-family="Georgia, serif" font-size="13">G</text></g>
+          <g><circle cx="278" cy="270" r="18" fill="#1d2528"></circle><text x="278" y="275" fill="#fffdf7" text-anchor="middle" font-family="Georgia, serif" font-size="13">D</text></g>
+          <g><circle cx="378" cy="270" r="18" fill="#1d2528"></circle><text x="378" y="275" fill="#fffdf7" text-anchor="middle" font-family="Georgia, serif" font-size="13">A</text></g>
+          <g><circle cx="78" cy="180" r="18" fill="#1d2528"></circle><text x="78" y="185" fill="#fffdf7" text-anchor="middle" font-family="Georgia, serif" font-size="13">E</text></g>
+          <g><circle cx="178" cy="180" r="18" fill="#1d2528"></circle><text x="178" y="185" fill="#fffdf7" text-anchor="middle" font-family="Georgia, serif" font-size="13">B</text></g>
+          <g><circle cx="278" cy="180" r="18" fill="#1d2528"></circle><text x="278" y="185" fill="#fffdf7" text-anchor="middle" font-family="Georgia, serif" font-size="13">F♯</text></g>
+          <g><circle cx="378" cy="180" r="18" fill="#1d2528"></circle><text x="378" y="185" fill="#fffdf7" text-anchor="middle" font-family="Georgia, serif" font-size="13">C♯</text></g>
+          <g><circle cx="78" cy="90" r="18" fill="#1d2528"></circle><text x="78" y="95" fill="#fffdf7" text-anchor="middle" font-family="Georgia, serif" font-size="13">G♯</text></g>
+          <g><circle cx="178" cy="90" r="18" fill="#1d2528"></circle><text x="178" y="95" fill="#fffdf7" text-anchor="middle" font-family="Georgia, serif" font-size="13">D♯</text></g>
+          <g><circle cx="278" cy="90" r="18" fill="#1d2528"></circle><text x="278" y="95" fill="#fffdf7" text-anchor="middle" font-family="Georgia, serif" font-size="13">A♯</text></g>
+          <g><circle cx="378" cy="90" r="18" fill="#1d2528"></circle><text x="378" y="95" fill="#fffdf7" text-anchor="middle" font-family="Georgia, serif" font-size="13">E♯</text></g>
+        </g>
+        <g font-family="Arial, sans-serif" font-size="10" fill="var(--ink-faint)">
+          <rect x="28" y="316" width="9" height="9" fill="rgba(201,87,57,.65)"></rect>
+          <text x="43" y="325">C 大三和弦（C–E–G）</text>
+          <rect x="198" y="316" width="9" height="9" fill="rgba(20,84,85,.55)"></rect>
+          <text x="213" y="325">e 小三和弦（E–G–B）</text>
+        </g>
+      </svg>
+      <figcaption>音网局部：节点是音类，横向相邻相差纯五度，纵向相差大三度，斜线相差小三度。相邻的大、小三角形共享一条边，例如 C 大三和弦与 e 小三和弦共享 E–G；把边界按模 12 粘合，无限音网就卷成一个环面。</figcaption>
+    </figure>
+
+    <p>音网在十二平均律下不是无限平面，而是具有水平、垂直两个周期，因此拓扑上是一个<strong>环面</strong>。环面上的音网包含<strong>哈密尔顿圈</strong>：从一个三和弦出发，经过 P、R、L 的序列，使 24 个大、小三和弦每个恰好出现一次。这说明人们可以沿着一条“平滑”的路径遍历全部协和三和弦；贝多芬《第九交响曲》第二乐章谐谑曲第 143–146 小节的进行 C–a–F–d，就是 R、L 交替作用的开始，Cohn 在 1991 年指出它一路延伸到 18 个和弦。</p>
+    <p>由 P、L 生成的子群给出长度为 6 的<strong>六音系</strong>（hexatonic system，共有 4 个）；由 P、R 生成的子群给出长度为 8 的<strong>八音系</strong>（octatonic system，共有 3 个）。它们都是“最大化平滑循环”，因为每走一步只移动一个音。舒伯特《魔法竖琴》序曲、李斯特《管风琴弥撒》、勃拉姆斯《a 小调双协奏曲》、海顿《e 小调钢琴奏鸣曲》等，都被课件用这些变换来分析。</p>
+
+    <details class="deep">
+      <summary>进阶：补变换 P′、R′、L′</summary>
+      <div class="details-body">
+        <p>新黎曼群 N 中有些“字”（变换的复合）在和声进行中有独立意义：</p>
+        <ul>
+          <li><strong>P′（滑动，slide）</strong>：保持三音，把根音和五音同向移动半音。P′(C)=C♯m，P′(c)=B。</li>
+          <li><strong>R′</strong>：保持三和弦中大三度音程之外的音（如 C 大三和弦的 G）不变，把其余两个音同向移动全音。R′(C)=g，R′(a)=D。</li>
+          <li><strong>L′</strong>：保持三和弦中小三度音程之外的音（如 C 大三和弦的 C）不变，把其余两个音同向移动半音。L′(C)=f，L′(e)=B。</li>
+        </ul>
+        <p>用群中的字表示：P′ = RPL = LPR，R′ = LRP = PRL，L′ = RLP = PLR。它们不是新的“基本变换”，而是 P、R、L 的复合。课件用李斯特《管风琴弥撒》、电影《指环王：双塔奇兵》的配乐片段说明这些“补变换”如何在连续的转调中形成听感上的推进。</p>
+      </div>
+    </details>
+
+    <div class="chapter-check">
+      <p>试着不用调性功能，只从“哪些音类在集合里、它们之间的距离如何、每次移动了哪个音”这三个问题出发，解释 C 大三和弦 → c 小三和弦 → E♭ 大三和弦的进行。这就是集合理论与新黎曼理论共同提供的新视角。</p>
+      <button type="button" class="mark-btn" data-mark="ch7" aria-pressed="false">标记为已学</button>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,237 @@
+<section class="chapter" id="review">
+  <header class="chapter-head">
+    <div class="chapter-num" aria-hidden="true">∑</div>
+    <div>
+      <p class="chapter-kicker">Review · 考前速查</p>
+      <h2 class="chapter-title">公式 · 术语 · 自测</h2>
+      <p class="chapter-lead">九个章节最后压缩成三层：一眼能查的公式，可以搜索的术语表，以及从 40 道题库中随机抽取 15 道的自测。先做题，再回到对应章节补漏。</p>
+      <p class="chapter-source">建议顺序：过一遍公式 → 用术语表查漏 → 完成自测 → 回看错题所在的章节与互动实验</p>
+    </div>
+  </header>
+
+  <div class="chapter-body">
+    <div class="tldr">
+      <div class="tldr-label">复习原则<span>先结构，后细节</span></div>
+      <ul>
+        <li>把公式放回它回答的问题里：不是背符号，而是记住“频率比、周期、轨道、平滑连接”这些核心思想。</li>
+        <li>数学公式和音乐例子要成对出现：3:2 对应纯五度，5:4 对应大三度，T/I/R 对应十二音矩阵。</li>
+        <li>自测中的解析会指出错误原因；错题比分数更有用。</li>
+      </ul>
+    </div>
+
+    <h3>一页公式</h3>
+    <div class="formula-grid">
+      <div class="formula-card">
+        <h4>声压级</h4>
+        <p><var>L</var><sub>p</sub> = 20 log<sub>10</sub>(<var>p</var>/<var>p</var><sub>0</sub>)，<var>p</var><sub>0</sub> = 20 μPa</p>
+        <small>人耳听觉下限；+20 dB 对应声压 ×10。</small>
+      </div>
+      <div class="formula-card">
+        <h4>一维波动方程</h4>
+        <p>∂²<var>u</var>/∂<var>t</var>² = <var>c</var>²∂²<var>u</var>/∂<var>x</var>²，<var>c</var> = √(<var>T</var>/<var>ρ</var>)</p>
+        <small>两端固定：u(0,t)=u(L,t)=0。</small>
+      </div>
+      <div class="formula-card">
+        <h4>弦、开管、闭管</h4>
+        <p>弦/开管：<var>f</var><sub>n</sub> = n<var>v</var>/(2L)；闭管：<var>f</var><sub>n</sub> = (2n−1)<var>v</var>/(4L)</p>
+        <small>弦中 v = √(T/ρ)；闭管只含奇次谐波。</small>
+      </div>
+      <div class="formula-card">
+        <h4>拍音</h4>
+        <p>δ = |<var>f</var>₁ − <var>f</var>₂|；sin(2πf₁t)+sin(2πf₂t) = 2 sin(2π(f₁+f₂)t/2) cos(π(f₁−f₂)t)</p>
+        <small>δ 即每秒拍音数；音区会改变协和感。</small>
+      </div>
+      <div class="formula-card">
+        <h4>傅里叶级数</h4>
+        <p><var>f</var>(<var>x</var>) = <var>a</var>₀/2 + Σ[<var>a</var><sub>n</sub> cos(<var>nx</var>) + <var>b</var><sub>n</sub> sin(<var>nx</var>)]</p>
+        <small>复杂周期振动 = 不同频率简谐振动的叠加。</small>
+      </div>
+      <div class="formula-card">
+        <h4>音分与平均律</h4>
+        <p><var>c</var> = 1200 log₂(<var>f</var>₂/<var>f</var>₁)；十二平均律半音 <var>r</var> = 2<sup>1/12</sup></p>
+        <small>半音 = 100 音分；八度 = 1200 音分。</small>
+      </div>
+      <div class="formula-card">
+        <h4>两个音差</h4>
+        <p>毕达哥拉斯音差：(3/2)¹²/2⁷ = 531441/524288 ≈ 23.46 音分；谐调音差：81/80 ≈ 21.51 音分</p>
+        <small>前者来自 12 个纯五度；后者来自 4 个纯五度与纯大三度的比较。</small>
+      </div>
+      <div class="formula-card">
+        <h4>模 12 的变换</h4>
+        <p>T<sub>n</sub>(x) = x+n；I(x) = −x；T<sub>k</sub>I(x) = k−x (mod 12)；R 倒转序列</p>
+        <small>|D| = 24，D = ⟨T,I⟩ ≅ D₂₄；|M| = 48，M ≅ D₂₄×Z₂。</small>
+      </div>
+      <div class="formula-card">
+        <h4>轨道、稳定化子与 Burnside</h4>
+        <p>|Orb(α)| = |G|/|G<sub>α</sub>|；轨道数 t = (1/|G|)Σ<sub>g</sub> |fix(g)|</p>
+        <small>用于集合类计数、12 拍项链计数（105 → 10）。</small>
+      </div>
+      <div class="formula-card">
+        <h4>十二音与矩阵</h4>
+        <p>P、I、R、RI 各 12 个，至多 48 个形式；矩阵：行 P、列 I、右读 R、上读 RI</p>
+        <small>音列是 12 个音类的排列。</small>
+      </div>
+      <div class="formula-card">
+        <h4>音类集合</h4>
+        <p>δ = (<var>d</var>₁,…,<var>d</var>₆)；C(12,3) = 220 个三音集 → 12 个集合类</p>
+        <small>距离向量在 T/I 下不变，但反之不成立（Z-关系）。</small>
+      </div>
+      <div class="formula-card">
+        <h4>新黎曼与概率</h4>
+        <p>P、R、L 各只改变一个音；N = ⟨P,R,L⟩ ≅ D₂₄。马尔可夫：P(X<sub>n+1</sub>|X<sub>n</sub>,…)=P(X<sub>n+1</sub>|X<sub>n</sub>)</p>
+        <small>转移矩阵每行之和为 1；遗传算法的选择概率 f(i)/Σf(j)。</small>
+      </div>
+    </div>
+
+    <h3>必记数值与事实</h3>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr><th>数值 / 事实</th><th>数值</th><th>出现位置</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>音乐会音高 A<sub>4</sub></td><td class="num">440 Hz</td><td>第1、3章</td></tr>
+          <tr><td>十二平均律半音比</td><td class="num">2<sup>1/12</sup> ≈ 1.059463</td><td>第3章</td></tr>
+          <tr><td>十二平均律半音</td><td class="num">100 音分</td><td>第3章</td></tr>
+          <tr><td>纯五度 / 纯律大三度</td><td class="num">702 音分 / 386 音分</td><td>第3章</td></tr>
+          <tr><td>毕达哥拉斯音差 / 谐调音差</td><td class="num">约 23.46 / 21.51 音分</td><td>第3章</td></tr>
+          <tr><td>16 拍中取 5 个起拍的线性节奏型</td><td class="num">C(16,5) = 4368</td><td>第4章</td></tr>
+          <tr><td>12 拍节奏型的旋转等价类</td><td class="num">105 → 10</td><td>第8章</td></tr>
+          <tr><td>协和三和弦在 D 下的集合类</td><td class="num">3-11（24 个大小三和弦）</td><td>第7章</td></tr>
+          <tr><td>十二音列全部排列</td><td class="num">12! = 479,001,600</td><td>第6章</td></tr>
+          <tr><td>Beethoven 第九“谐谑曲”18 个和弦</td><td class="num">R、L 交替</td><td>第7章</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>术语表</h3>
+    <div class="glossary-tools">
+      <input id="glossaryFilter" class="text-input" type="search" placeholder="筛选术语，例如：音分、轨道、P、马尔可夫……" aria-label="筛选术语">
+      <span class="glossary-count" id="glossaryCount">共 52 条术语</span>
+    </div>
+    <div class="table-wrap">
+      <table class="data-table glossary-table">
+        <thead>
+          <tr><th>术语</th><th>简明定义</th><th>章节</th></tr>
+        </thead>
+        <tbody>
+          <tr class="glossary-row"><td class="gloss-term">音程 <small>interval</small></td><td>两个音级之间的距离，由度数与半音数共同确定。</td><td>第1章</td></tr>
+          <tr class="glossary-row"><td class="gloss-term">协和 / 不协和 <small>consonance / dissonance</small></td><td>传统上把纯音程与大小三、六度视为协和，二、七度与增减音程视为不协和；实际感受受物理、听觉与文化影响。</td><td>第1章</td></tr>
+          <tr class="glossary-row"><td class="gloss-term">声压级 <small>sound pressure level</small></td><td>L<sub>p</sub> = 20 log₁₀(p/p₀)，单位 dB；p₀ = 20 μPa。</td><td>第1章</td></tr>
+          <tr class="glossary-row"><td class="gloss-term">音色 <small>timbre</small></td><td>由波形、泛音成分及各成分振幅决定的声音特质。</td><td>第1、2章</td></tr>
+          <tr class="glossary-row"><td class="gloss-term">泛音列 <small>harmonic series</small></td><td>基频整数倍构成的频率序列 f, 2f, 3f, …；泛音指基频以上的各次谐波。</td><td>第2章</td></tr>
+          <tr class="glossary-row"><td class="gloss-term">梅森定律 <small>Mersenne's laws</small></td><td>弦的基频与 1/L、√T、1/√ρ 成正比。</td><td>第2章</td></tr>
+          <tr class="glossary-row"><td class="gloss-term">波节 / 波腹 <small>node / antinode</small></td><td>驻波中振幅为零的点 / 振幅最大的点。</td><td>第2章</td></tr>
+          <tr class="glossary-row"><td class="gloss-term">傅里叶级数 <small>Fourier series</small></td><td>把周期函数展开为正弦、余弦函数无穷和；对应时域到频域的分解。</td><td>第2章</td></tr>
+          <tr class="glossary-row"><td class="gloss-term">三分损益 <small>Chinese method of generating tones</small></td><td>以宫为起点，弦长交替乘 4/3（益）与 2/3（损）生律的方法。</td><td>第3章</td></tr>
+          <tr class="glossary-row"><td class="gloss-term">五度相生 <small>Pythagorean tuning</small></td><td>以 3:2 纯五度为生律元素，超过八度时降八度。</td><td>第3章</td></tr>
+          <tr class="glossary-row"><td class="gloss-term">纯律 <small>just intonation</small></td><td>以 3:2 与 5:4 为生律元素，使正三和弦呈 4:5:6。</td><td>第3章</td></tr>
+          <tr class="glossary-row"><td class="gloss-term">十二平均律 <small>twelve-tone equal temperament</small></td><td>八度等分为 12 个半音，半音频率比为 2<sup>1/12</sup>。</td><td>第3章</td></tr>
+          <tr class="glossary-row"><td class="gloss-term">毕达哥拉斯音差 <small>Pythagorean comma</small></td><td>(3/2)¹²/2⁷ = 531441/524288，约 23.46 音分。</td><td>第3章</td></tr>
+          <tr class="glossary-row"><td class="gloss-term">谐调音差 <small>syntonic comma</small></td><td>81/80，约 21.51 音分，来自纯五度与纯大三度的不可兼得。</td><td>第3章</td></tr>
+          <tr class="glossary-row"><td class="gloss-term">音分 <small>cent</small></td><td>c = 1200 log₂(f₂/f₁)；十二平均律半音为 100 音分。</td><td>第3章</td></tr>
+          <tr class="glossary-row"><td class="gloss-term">拍音 <small>beats</small></td><td>两个邻近频率叠加产生的振幅调制，速率为 |f₁−f₂|。</td><td>第1章</td></tr>
+          <tr class="glossary-row"><td class="gloss-term">节拍 <small>meter</small></td><td>若干拍子按强弱规律形成的周期组合。</td><td>第4章</td></tr>
+          <tr class="glossary-row"><td class="gloss-term">节奏 <small>rhythm</small></td><td>由音符、休止的不同时值组合形成的模式。</td><td>第4章</td></tr>
+          <tr class="glossary-row"><td class="gloss-term">固定节奏型 <small>rhythmic ostinato</small></td><td>在乐曲中不变地反复出现、贯穿始终的节奏模式。</td><td>第4章</td></tr>
+          <tr class="glossary-row"><td class="gloss-term">极大均衡 <small>maximal evenness</small></td><td>把起拍尽可能均匀分布的节奏原则；课件用 5/16 的理想位置整数化的 16 型模型。</td><td>第4章</td></tr>
+          <tr class="glossary-row"><td class="gloss-term">节奏奇性 <small>rhythmic oddity</small></td><td>节奏型中不含一对相隔半周期的对径起拍。</td><td>第4章</td></tr>
+          <tr class="glossary-row"><td class="gloss-term">轮廓 <small>contour</small></td><td>相邻间距“增加/减少/不变”的序列；轮廓同构指循环移位后相同。</td><td>第4章</td></tr>
+          <tr class="glossary-row"><td class="gloss-term">影子 <small>shadow rhythm</small></td><td>取相邻起拍中点得到的对偶节奏。</td><td>第4章</td></tr>
+          <tr class="glossary-row"><td class="gloss-term">调式 <small>mode</small></td><td>围绕稳定中心音（主音）按一定音程关系组织起来的音高体系。</td><td>第5章</td></tr>
+          <tr class="glossary-row"><td class="gloss-term">调号 <small>key signature</small></td><td>写在谱号后、统一标示某调升降音的记号组合。</td><td>第5章</td></tr>
+          <tr class="glossary-row"><td class="gloss-term">三和弦 <small>triad</small></td><td>三个音按三度叠置构成的和弦：大、小、减、增四种。</td><td>第5章</td></tr>
+          <tr class="glossary-row"><td class="gloss-term">七和弦 <small>seventh chord</small></td><td>三和弦再叠一个七度音；常见七种（属七、大七、小七、半减七、减七等）。</td><td>第5章</td></tr>
+          <tr class="glossary-row"><td class="gloss-term">转位 <small>inversion</small></td><td>以三音、五音或七音作低音的和弦位置，用 6、6/4、6/5 等数字标记。</td><td>第5章</td></tr>
+          <tr class="glossary-row"><td class="gloss-term">和声功能 <small>harmonic function</small></td><td>主（T）、下属（S）、属（D）三种功能及其稳定/紧张/过渡关系。</td><td>第5章</td></tr>
+          <tr class="glossary-row"><td class="gloss-term">枢轴和弦 <small>pivot chord</small></td><td>前后两个调共有、用于转调连接的和弦。</td><td>第5、7章</td></tr>
+          <tr class="glossary-row"><td class="gloss-term">特里斯坦和弦 <small>Tristan chord</small></td><td>瓦格纳《特里斯坦与伊索尔德》开头的 F–B–D♯–G♯ 和弦；功能和声松动的标志。</td><td>第5、7章</td></tr>
+          <tr class="glossary-row"><td class="gloss-term">移调 <small>transposition</small></td><td>把旋律或音列整体升高/降低；严格移调保持半音数，调性移调调整到调内。</td><td>第6章</td></tr>
+          <tr class="glossary-row"><td class="gloss-term">逆行 <small>retrograde</small></td><td>把序列从尾到头倒转。</td><td>第6章</td></tr>
+          <tr class="glossary-row"><td class="gloss-term">倒影 <small>inversion</small></td><td>把每个音程上下翻转，x → −x（或以某轴反射）。</td><td>第6章</td></tr>
+          <tr class="glossary-row"><td class="gloss-term">音类 <small>pitch class</small></td><td>八度等价下的音级等价类；十二平均律下共 12 个。</td><td>第6章</td></tr>
+          <tr class="glossary-row"><td class="gloss-term">十二音列 <small>tone row</small></td><td>12 个音类的一个排列。</td><td>第6章</td></tr>
+          <tr class="glossary-row"><td class="gloss-term">音列矩阵 <small>tone row matrix</small></td><td>由 P、I、R、RI 四类音列组成的 12×12 矩阵。</td><td>第6章</td></tr>
+          <tr class="glossary-row"><td class="gloss-term">音类集合 <small>pitch-class set</small></td><td>由若干音类组成的无序集合。</td><td>第7章</td></tr>
+          <tr class="glossary-row"><td class="gloss-term">距离向量 <small>interval vector</small></td><td>六元组 δ，统计集合中距离为 1 至 6 的音类对数。</td><td>第7章</td></tr>
+          <tr class="glossary-row"><td class="gloss-term">标准序 / 原型 <small>normal order / prime form</small></td><td>把 pc 集按紧凑原则排列并归于 0 的规范表示。</td><td>第7章</td></tr>
+          <tr class="glossary-row"><td class="gloss-term">福特名称 <small>Forte name</small></td><td>集合类的编号，形式如 3-11、4-Z15。</td><td>第7章</td></tr>
+          <tr class="glossary-row"><td class="gloss-term">集合类 <small>set class</small></td><td>pc 集在 D = ⟨T,I⟩ 作用下的轨道。</td><td>第7章</td></tr>
+          <tr class="glossary-row"><td class="gloss-term">新黎曼变换 <small>P, R, L</small></td><td>P 平行、R 关系、L 导音交换；每次只改变三和弦中的一个音。</td><td>第7章</td></tr>
+          <tr class="glossary-row"><td class="gloss-term">音网 <small>Tonnetz</small></td><td>以音类为节点、三和弦为三角形的网络；十二平均律下卷成环面。</td><td>第7章</td></tr>
+          <tr class="glossary-row"><td class="gloss-term">六音系 / 八音系 <small>hexatonic / octatonic systems</small></td><td>由 P、L 或 P、R 生成的长度为 6 或 8 的平滑和弦循环。</td><td>第7章</td></tr>
+          <tr class="glossary-row"><td class="gloss-term">整体序列主义 <small>integral serialism</small></td><td>把音高、时值、力度、音区、音色等参数都纳入序列组织。</td><td>第8章</td></tr>
+          <tr class="glossary-row"><td class="gloss-term">简约主义 <small>minimalism</small></td><td>用有限材料、重复、相位与调性回归来组织音乐的 20 世纪后期风格。</td><td>第8章</td></tr>
+          <tr class="glossary-row"><td class="gloss-term">马尔可夫链 <small>Markov chain</small></td><td>下一状态的概率只依赖当前状态的随机过程。</td><td>第9章</td></tr>
+          <tr class="glossary-row"><td class="gloss-term">条件概率 <small>conditional probability</small></td><td>P(A|B) = P(A∩B)/P(B)，在 B 已发生条件下 A 的概率。</td><td>第9章</td></tr>
+          <tr class="glossary-row"><td class="gloss-term">遗传算法 <small>genetic algorithm</small></td><td>模拟选择、交叉、变异的全局搜索方法。</td><td>第9章</td></tr>
+          <tr class="glossary-row"><td class="gloss-term">适应度函数 <small>fitness function</small></td><td>衡量个体“好坏”、决定选择概率的函数。</td><td>第9章</td></tr>
+          <tr class="glossary-row"><td class="gloss-term">扩散模型 <small>diffusion model</small></td><td>正向加噪、学习逆向去噪的生成模型。</td><td>第9章</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="lab-note" id="glossaryEmpty" hidden>没有匹配的术语，换一个更短的关键词试试。</p>
+
+    <h3>自测：随机抽取 15 题</h3>
+    <div class="quiz-shell" id="quizShell">
+      <div class="quiz-start" id="quizStart">
+        <p class="lead-in">从 <strong data-quiz-bank-size>40</strong> 道题库中随机抽取 <strong>15</strong> 道，覆盖九章内容与历史人物。每题作答后立即显示解析；结束时给出错题回顾。成绩只保存在本机浏览器。</p>
+        <div class="callout callout--math" data-label="小提示">
+          <p>如果某题不确定，先排除明显不成立的选项，再用公式或音乐例子验证。错题不是失败，而是复习的地图。</p>
+        </div>
+        <p class="lab-note" id="quizBest">历史最佳：—</p>
+        <button type="button" class="btn btn-primary" id="quizStartBtn">开始自测 <span aria-hidden="true">→</span></button>
+      </div>
+
+      <div class="quiz-game" id="quizGame" hidden>
+        <div class="quiz-top">
+          <span class="quiz-tag" id="quizTag"></span>
+          <span class="quiz-counter" id="quizCounter"></span>
+        </div>
+        <div class="quiz-meter"><span id="quizMeter"></span></div>
+        <h4 class="quiz-question" id="quizQuestion"></h4>
+        <div class="quiz-options" id="quizOptions"></div>
+        <div class="quiz-feedback" id="quizFeedback" aria-live="polite"></div>
+        <div class="quiz-footer">
+          <span class="quiz-counter" id="quizProgressText"></span>
+          <button type="button" class="btn btn-primary btn-small" id="quizNext" hidden>下一题</button>
+        </div>
+      </div>
+
+      <div class="quiz-result" id="quizResult" hidden>
+        <div class="result-number" id="quizResultNumber">0</div>
+        <p class="result-copy" id="quizResultCopy"></p>
+        <div class="result-review" id="quizReview"></div>
+        <div class="lab-controls" style="margin-top: 18px;">
+          <button type="button" class="btn btn-primary" id="quizRestart">再测一次</button>
+        </div>
+      </div>
+    </div>
+
+    <h3>课件与延伸阅读</h3>
+    <p>以下九份课件是本资料的直接来源；按本资料的章节顺序排列。原始 PDF 请通过课程渠道获取。</p>
+    <div class="pdf-list">
+      <div class="pdf-link pdf-link-static">音乐基础知识<span>声音、谱面、音程</span></div>
+      <div class="pdf-link pdf-link-static">振动方程与泛音列<span>弦、管、傅里叶分析</span></div>
+      <div class="pdf-link pdf-link-static">律学—乐音体系的生成<span>三分损益、纯律、平均律</span></div>
+      <div class="pdf-link pdf-link-static">导论—音乐与数学<span>节奏、固定节奏型、音乐史</span></div>
+      <div class="pdf-link pdf-link-static">功能和声简介—调式、音阶与和弦<span>大小调、和弦、功能</span></div>
+      <div class="pdf-link pdf-link-static">旋律与对称<span>变换、群、十二音</span></div>
+      <div class="pdf-link pdf-link-static">音乐集合理论与音乐变换理论<span>pc 集、新黎曼、音网</span></div>
+      <div class="pdf-link pdf-link-static">整体序列主义与简约主义<span>整体序列、拍手音乐、简约</span></div>
+      <div class="pdf-link pdf-link-static">机器作曲<span>骰子、马尔可夫、遗传、扩散</span></div>
+    </div>
+    <ol class="refs-list">
+      <li>王杰.《音乐与数学》. 北京：北京大学出版社，2019.</li>
+      <li>王杰.《音乐中的数学》. 北京：科学出版社，2025.</li>
+      <li>David J. Benson. <em>Music: A Mathematical Offering</em>. Cambridge University Press, 2007.</li>
+      <li>David Wright. <em>Mathematics and Music</em>. American Mathematical Society, 2009.</li>
+      <li>S. Kostka, D. Payne, B. Almén. <em>Tonal Harmony: with an Introduction to Twentieth-Century Music</em>. McGraw-Hill, 7th ed., 2013.</li>
+      <li>Joseph Straus. <em>Introduction to Post-Tonal Theory</em>. 3rd ed., Pearson, 2005.</li>
+      <li>Godfried T. Toussaint. <em>The Geometry of Musical Rhythm</em>. CRC Press, 2013.</li>
+      <li>Gareth E. Roberts. <em>From Music to Mathematics</em>. Johns Hopkins University Press, 2016.</li>
+      <li>于润洋主编.《西方音乐通史》. 上海：上海音乐出版社，2001.</li>
+      <li>罗伯特·摩根.《二十世纪音乐——现代欧美音乐风格史》. 上海：上海音乐出版社，2014.</li>
+    </ol>
+  </div>
+</section>
